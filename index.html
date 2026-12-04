@@ -26,10 +26,15 @@
     };
   </script>
   <style>
-    body {
+    html, body {
       background-color: #030712;
       color: #F8FAFC;
       overflow-x: hidden;
+      scroll-padding-top: 5rem;
+    }
+
+    button, a, input[type="range"] {
+      touch-action: manipulation;
     }
 
     /* Cyber-Glassmorphism Panels */
@@ -231,12 +236,12 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 bg-[#030712]/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" onclick="pulse4DHypercube(); playHapticTone('reload');" class="flex items-center gap-3 font-display font-extrabold tracking-tight text-white group" title="Trigger 4D Dimensional Pulse">
-        <span class="badge-4d-action w-10 h-10 rounded-xl bg-gradient-to-tr from-[#00F0FF] via-[#38BDF8] to-[#7B61FF] text-[#030712] flex items-center justify-center shadow-lg shadow-[#00F0FF]/35 shrink-0" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" onclick="pulse4DHypercube(); playHapticTone('reload');" class="flex items-center gap-2.5 sm:gap-3 font-display font-extrabold tracking-tight text-white group min-w-0" title="Trigger 4D Dimensional Pulse">
+        <span class="badge-4d-action w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#00F0FF] via-[#38BDF8] to-[#7B61FF] text-[#030712] flex items-center justify-center shadow-lg shadow-[#00F0FF]/35 shrink-0" aria-hidden="true">
           <span class="badge-4d-ring"></span>
           <!-- 4D Tesseract Wireframe + Developer with Laptop Action SVG -->
-          <svg viewBox="0 0 28 28" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 28 28" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <!-- Outer 4D Hypercube Frame -->
             <polygon points="14,1.8 25,8 25,20 14,26.2 3,20 3,8" stroke-opacity="0.45" stroke-width="1.4"></polygon>
             <!-- Developer Head & Shoulders -->
@@ -248,9 +253,9 @@
             <path d="M5.5 21h17" stroke-width="2"></path>
           </svg>
         </span>
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2 leading-tight">
-          <span class="text-base sm:text-lg text-white group-hover:text-[#00F0FF] transition">Sachin Shelke</span>
-          <span class="font-mono text-[11px] sm:text-xs font-bold text-slate-400">sachin<span class="text-[#00F0FF]">.dev</span></span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2 leading-tight truncate">
+          <span class="text-sm sm:text-lg text-white group-hover:text-[#00F0FF] transition truncate">Sachin Shelke</span>
+          <span class="font-mono text-[10px] sm:text-xs font-bold text-slate-400">sachin<span class="text-[#00F0FF]">.dev</span></span>
         </div>
       </a>
 
@@ -262,16 +267,39 @@
         <a href="#contact" class="hover:text-[#00F0FF] transition">05. CONTACT</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="toggleHrBriefing()" id="btn-hr-toggle" class="px-3.5 py-2 rounded-full bg-[#7B61FF]/20 hover:bg-[#7B61FF]/30 border border-[#7B61FF]/50 text-[#00F0FF] font-mono text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button onclick="toggleHrBriefing()" id="btn-hr-toggle" class="px-2.5 sm:px-3.5 py-2 rounded-full bg-[#7B61FF]/20 hover:bg-[#7B61FF]/30 border border-[#7B61FF]/50 text-[#00F0FF] font-mono text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-          <span>HR Quick-View</span>
+          <span class="hidden sm:inline">HR Quick-View</span>
+          <span class="sm:hidden">HR CV</span>
         </button>
         <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-xs shadow-lg shadow-[#00F0FF]/20 hover:brightness-110 transition">
           Hire Me
         </a>
+        <button onclick="toggleMobileNav()" id="btn-mobile-nav" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-white cursor-pointer transition">
+          <i data-lucide="menu" id="mobile-nav-icon-open" class="w-4 h-4"></i>
+          <i data-lucide="x" id="mobile-nav-icon-close" class="w-4 h-4 hidden"></i>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" class="hidden md:hidden border-t border-white/10 bg-[#030712]/95 backdrop-blur-2xl px-4 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+        <a href="#projects" onclick="closeMobileNav()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#00F0FF]/15 border border-white/10 text-slate-200 hover:text-[#00F0FF] transition">01. APPS</a>
+        <a href="#payments" onclick="closeMobileNav()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#00F0FF]/15 border border-white/10 text-slate-200 hover:text-[#00F0FF] transition">02. PAYMENTS</a>
+        <a href="#playground" onclick="closeMobileNav()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#00F0FF]/15 border border-white/10 text-slate-200 hover:text-[#00F0FF] transition">03. WIDGET LAB</a>
+        <a href="#experience" onclick="closeMobileNav()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#00F0FF]/15 border border-white/10 text-slate-200 hover:text-[#00F0FF] transition">04. EXPERIENCE</a>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <a href="#contact" onclick="closeMobileNav()" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-xs text-center shadow-lg shadow-[#00F0FF]/20">
+          05. Hire Me / Contact
+        </a>
+        <button onclick="closeMobileNav(); openPrintableResume()" class="px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-white font-mono text-xs font-bold cursor-pointer">
+          View CV
+        </button>
+      </div>
+    </nav>
   </header>
 
   <!-- Expandable HR & Recruiter Executive Briefing Drawer -->
@@ -304,36 +332,36 @@
   <!-- =====================================================================
        HERO SECTION: 4D TESSERACT SIMULATOR & 3D TITANIUM FLUTTER MOBILE OS
        ===================================================================== -->
-  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:py-16">
-    <div class="grid lg:grid-cols-12 gap-12 items-center">
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16 sm:pt-10 sm:pb-20 lg:py-16">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <!-- Left Column: Developer Identity, 4D Physics Controls & Metrics -->
-      <div class="lg:col-span-7 space-y-7">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full cyber-glass text-xs font-mono text-[#00F0FF]">
-          <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
-          <span>CURRENTLY AT AUISY TECHNOLOGIES PVT. LTD.</span>
+      <div class="lg:col-span-7 space-y-6 sm:space-y-7 min-w-0">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full cyber-glass text-[10px] sm:text-xs font-mono text-[#00F0FF] max-w-full">
+          <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping shrink-0"></span>
+          <span class="truncate">CURRENTLY AT AUISY TECHNOLOGIES PVT. LTD.</span>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.05] text-white">
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] sm:leading-[1.05] text-white">
           I build <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#7B61FF]">Flutter</span> apps that feel native everywhere.
         </h1>
 
-        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+        <p class="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
           Hi, I’m <strong class="text-white">Sachin Shelke</strong> — a Flutter Developer &amp; Fintech Mobile Architect with <strong class="text-[#00F0FF]">nearly 3 years of experience</strong> shipping high-trust UPI payment superapps, digital wallets, merchant POS tools, and investment platforms on Google Play &amp; the App Store.
         </p>
 
         <!-- Key Career Metrics -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
-          <div class="cyber-glass rounded-2xl p-4">
-            <div class="font-display text-2xl sm:text-3xl font-extrabold text-[#00F0FF]">~3 Yrs</div>
-            <div class="text-[11px] font-mono text-slate-400 mt-0.5">PRODUCTION EXP</div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl">
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+            <div class="font-display text-xl sm:text-3xl font-extrabold text-[#00F0FF]">~3 Yrs</div>
+            <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">PRODUCTION EXP</div>
           </div>
-          <div class="cyber-glass rounded-2xl p-4">
-            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">55K+</div>
-            <div class="text-[11px] font-mono text-slate-400 mt-0.5">PLAY DOWNLOADS</div>
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+            <div class="font-display text-xl sm:text-3xl font-extrabold text-white">55K+</div>
+            <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">PLAY DOWNLOADS</div>
           </div>
-          <div class="cyber-glass rounded-2xl p-4">
-            <div class="font-display text-2xl sm:text-3xl font-extrabold text-[#7B61FF]">4 Apps</div>
-            <div class="text-[11px] font-mono text-slate-400 mt-0.5">ANDROID &amp; iOS</div>
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+            <div class="font-display text-xl sm:text-3xl font-extrabold text-[#7B61FF]">4 Apps</div>
+            <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">ANDROID &amp; iOS</div>
           </div>
         </div>
 
@@ -365,23 +393,23 @@
         </div>
 
         <!-- Primary CTAs -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#projects" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-sm shadow-xl shadow-[#00F0FF]/25 hover:brightness-110 transition">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <a href="#projects" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-sm shadow-xl shadow-[#00F0FF]/25 hover:brightness-110 transition">
             Explore Live Apps
           </a>
-          <button onclick="triggerHotReload()" class="px-5 py-3.5 rounded-full cyber-glass hover:border-[#00F0FF] text-white font-mono text-xs font-bold flex items-center gap-2 transition cursor-pointer">
-            <span class="text-[#00F0FF]">⚡</span> Hot Reload Simulator
+          <button onclick="triggerHotReload()" class="flex-1 sm:flex-initial justify-center px-4 sm:px-5 py-3.5 rounded-full cyber-glass hover:border-[#00F0FF] text-white font-mono text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+            <span class="text-[#00F0FF]">⚡</span> Hot Reload
           </button>
-          <button onclick="toggleTiltLock()" id="btn-tilt-lock" class="px-4 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-slate-300 cursor-pointer">
+          <button onclick="toggleTiltLock()" id="btn-tilt-lock" class="hidden md:inline-flex px-4 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-slate-300 cursor-pointer">
             3D Tilt: ON
           </button>
         </div>
       </div>
 
       <!-- Right Column: 3D Titanium Interactive Mobile OS Simulator -->
-      <div class="lg:col-span-5 flex flex-col items-center">
-        <div class="phone-perspective">
-          <div id="hero-titanium-phone" class="titanium-chassis w-[312px] sm:w-[328px] h-[640px] select-none">
+      <div id="hero-phone-stage" class="lg:col-span-5 flex flex-col items-center scroll-mt-20 min-w-0">
+        <div class="phone-perspective max-w-full">
+          <div id="hero-titanium-phone" class="titanium-chassis w-[292px] sm:w-[328px] max-w-[calc(100vw-2.25rem)] h-[590px] sm:h-[640px] select-none">
             <div class="phone-glare"></div>
             <!-- Physical Hardware Side Buttons -->
             <button onclick="toggleSilentMode()" title="Silent / Ring Switch" class="hw-btn-left-1"></button>
@@ -395,14 +423,14 @@
                 <div id="os-hot-reload-flash" class="pointer-events-none absolute inset-0 bg-[#00F0FF] opacity-0 z-50"></div>
 
                 <!-- Status Bar & Interactive Dynamic Island -->
-                <div class="px-5 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono z-30 shrink-0">
+                <div class="px-4 sm:px-5 pt-3 pb-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono z-30 shrink-0">
                   <span id="os-live-clock" class="font-bold">22:21</span>
-                  <button onclick="toggleControlCenter()" class="px-3 py-1 rounded-full bg-black border border-white/15 flex items-center gap-2 cursor-pointer hover:border-[#00F0FF]/50 transition" title="Tap for Control Center">
+                  <button onclick="toggleControlCenter()" class="px-2.5 sm:px-3 py-1 rounded-full bg-black border border-white/15 flex items-center gap-1.5 sm:gap-2 cursor-pointer hover:border-[#00F0FF]/50 transition" title="Tap for Control Center">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
                     <span id="dynamic-island-label" class="text-[9px] text-slate-300">Flutter 60fps</span>
                     <span class="camera-lens"></span>
                   </button>
-                  <div class="flex items-center gap-1.5 text-[10px]">
+                  <div class="flex items-center gap-1 sm:gap-1.5 text-[10px]">
                     <span>5G</span>
                     <span class="px-1 rounded bg-[#10B981]/20 text-[#10B981] font-bold">98%</span>
                   </div>
@@ -460,7 +488,7 @@
   <!-- =====================================================================
        SECTION 01: PUBLISHED FINTECH APPLICATIONS SHOWCASE
        ===================================================================== -->
-  <section id="projects" class="relative z-10 py-20 border-t border-white/10 bg-[#050A18]/80">
+  <section id="projects" class="relative z-10 py-14 sm:py-20 border-t border-white/10 bg-[#050A18]/80 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -479,8 +507,8 @@
   <!-- =====================================================================
        SECTION 02: CRYPTOGRAPHIC PAYMENT GATEWAY ARCHITECTURE LAB
        ===================================================================== -->
-  <section id="payments" class="relative z-10 py-20 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section id="payments" class="relative z-10 py-14 sm:py-20 border-t border-white/10 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
       <div class="max-w-2xl">
         <span class="font-mono text-xs font-bold text-[#7B61FF] tracking-wider">02 // FINTECH SECURITY &amp; GATEWAY FLOWS</span>
         <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-2">Payment Gateways Integrated</h2>
@@ -489,28 +517,28 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2.5">
-        <button onclick="selectGateway('razorpay')" id="gw-tab-razorpay" class="px-5 py-2.5 rounded-full font-mono text-xs font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] cursor-pointer">
+      <div class="flex flex-wrap gap-2 sm:gap-2.5">
+        <button onclick="selectGateway('razorpay')" id="gw-tab-razorpay" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] cursor-pointer">
           Razorpay (HMAC-SHA256)
         </button>
-        <button onclick="selectGateway('ccavenue')" id="gw-tab-ccavenue" class="px-5 py-2.5 rounded-full font-mono text-xs font-bold cyber-glass text-slate-300 cursor-pointer">
+        <button onclick="selectGateway('ccavenue')" id="gw-tab-ccavenue" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold cyber-glass text-slate-300 cursor-pointer">
           CCAvenue (AES-128)
         </button>
-        <button onclick="selectGateway('easebuzz')" id="gw-tab-easebuzz" class="px-5 py-2.5 rounded-full font-mono text-xs font-bold cyber-glass text-slate-300 cursor-pointer">
+        <button onclick="selectGateway('easebuzz')" id="gw-tab-easebuzz" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold cyber-glass text-slate-300 cursor-pointer">
           Easebuzz (SHA-512)
         </button>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <div id="gateway-steps-container" class="lg:col-span-7 space-y-3"></div>
-        <div class="lg:col-span-5 cyber-glass rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between text-xs font-mono">
-            <span id="gw-card-title" class="text-[#00F0FF] font-bold">RAZORPAY HANDSHAKE</span>
-            <button onclick="runGatewayAnimation()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div id="gateway-steps-container" class="lg:col-span-7 space-y-3 min-w-0"></div>
+        <div class="lg:col-span-5 cyber-glass rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs font-mono">
+            <span id="gw-card-title" class="text-[#00F0FF] font-bold truncate">RAZORPAY HANDSHAKE</span>
+            <button onclick="runGatewayAnimation()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer shrink-0">
               ↻ Replay Flow
             </button>
           </div>
-          <div id="gw-visual-status" class="p-5 rounded-2xl bg-[#030712]/90 border border-white/10 font-mono text-xs space-y-2 min-h-[170px] flex flex-col justify-center"></div>
+          <div id="gw-visual-status" class="p-4 sm:p-5 rounded-2xl bg-[#030712]/90 border border-white/10 font-mono text-[11px] sm:text-xs space-y-2 min-h-[160px] flex flex-col justify-center break-words"></div>
           <p id="gw-security-note" class="text-xs text-slate-400"></p>
         </div>
       </div>
@@ -520,8 +548,8 @@
   <!-- =====================================================================
        SECTION 03: INTERACTIVE FLUTTER WIDGET & DART CODE LAB (30 WIDGETS)
        ===================================================================== -->
-  <section id="playground" class="relative z-10 py-20 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section id="playground" class="relative z-10 py-14 sm:py-20 border-t border-white/10 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
       <div class="space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="max-w-2xl">
@@ -532,29 +560,29 @@
             </p>
           </div>
           <div class="w-full md:w-72">
-            <input id="lab-search-input" type="text" placeholder="Search 30 widgets (e.g. Cupertino, PIN, Chart)..." oninput="filterLabTabs(this.value)" class="w-full px-4 py-2.5 rounded-full cyber-glass text-xs font-mono text-white placeholder-slate-400 outline-none focus:border-[#00F0FF]" />
+            <input id="lab-search-input" type="text" placeholder="Search 30 widgets (e.g. Cupertino, PIN, Chart)..." oninput="filterLabTabs(this.value)" class="w-full px-4 py-2.5 rounded-full cyber-glass text-base sm:text-xs font-mono text-white placeholder-slate-400 outline-none focus:border-[#00F0FF]" />
           </div>
         </div>
 
-        <div id="lab-tabs-container" class="flex flex-wrap p-2 rounded-3xl cyber-glass gap-1.5 max-h-44 overflow-y-auto"></div>
+        <div id="lab-tabs-container" class="flex flex-nowrap md:flex-wrap p-2 rounded-3xl cyber-glass gap-1.5 overflow-x-auto md:overflow-x-visible md:max-h-44 md:overflow-y-auto no-scrollbar"></div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         <!-- Controls -->
-        <div id="lab-controls-panel" class="lg:col-span-4 cyber-glass rounded-3xl p-6 space-y-5"></div>
+        <div id="lab-controls-panel" class="lg:col-span-4 cyber-glass rounded-3xl p-5 sm:p-6 space-y-5 min-w-0"></div>
 
         <!-- Live Stage -->
-        <div id="lab-preview-stage" class="lg:col-span-4 cyber-glass rounded-3xl p-6 min-h-[280px] flex flex-col items-center justify-center relative"></div>
+        <div id="lab-preview-stage" class="lg:col-span-4 cyber-glass rounded-3xl p-5 sm:p-6 min-h-[240px] sm:min-h-[280px] flex flex-col items-center justify-center relative min-w-0"></div>
 
         <!-- Generated Dart Code -->
-        <div class="lg:col-span-4 rounded-3xl bg-[#030712]/95 border border-white/15 overflow-hidden flex flex-col">
+        <div class="lg:col-span-4 rounded-3xl bg-[#030712]/95 border border-white/15 overflow-hidden flex flex-col min-w-0">
           <div class="px-4 py-3 bg-white/[0.04] border-b border-white/10 flex items-center justify-between text-xs font-mono">
-            <span id="lab-dart-filename" class="text-[#00F0FF]">pay_button.dart</span>
-            <button onclick="copyLabCode()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] cursor-pointer">
+            <span id="lab-dart-filename" class="text-[#00F0FF] truncate pr-2">pay_button.dart</span>
+            <button onclick="copyLabCode()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] cursor-pointer shrink-0">
               Copy Dart
             </button>
           </div>
-          <pre id="lab-dart-code" class="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed flex-1"></pre>
+          <pre id="lab-dart-code" class="p-4 text-[11px] sm:text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed flex-1"></pre>
         </div>
       </div>
     </div>
@@ -563,34 +591,34 @@
   <!-- =====================================================================
        SECTION 04: CAREER TIMELINE & SKILLS MATRIX
        ===================================================================== -->
-  <section id="experience" class="relative z-10 py-20 border-t border-white/10 bg-[#050A18]/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-6 space-y-8">
+  <section id="experience" class="relative z-10 py-14 sm:py-20 border-t border-white/10 bg-[#050A18]/80 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-6 space-y-8 min-w-0">
         <div>
           <span class="font-mono text-xs font-bold text-[#7B61FF] tracking-wider">04 // CAREER &amp; ENGINEERING TRACK</span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Experience</h2>
         </div>
 
-        <div class="space-y-6 border-l-2 border-[#00F0FF]/40 pl-6">
-          <div class="cyber-glass rounded-3xl p-6 relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#00F0FF] absolute -left-[31px] top-7 shadow-lg shadow-[#00F0FF]"></span>
+        <div class="space-y-6 border-l-2 border-[#00F0FF]/40 pl-5 sm:pl-6">
+          <div class="cyber-glass rounded-3xl p-5 sm:p-6 relative">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#00F0FF] absolute -left-[27px] sm:-left-[31px] top-7 shadow-lg shadow-[#00F0FF]"></span>
             <div class="flex flex-wrap justify-between gap-2 text-xs font-mono text-[#00F0FF]">
               <span>CURRENT ROLE</span>
               <span>1 YEAR</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mt-1">Flutter Developer — AUISY Technologies Pvt. Ltd.</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">Flutter Developer — AUISY Technologies Pvt. Ltd.</h3>
             <p class="text-sm text-slate-300 mt-2 leading-relaxed">
               Architecting and scaling <strong>BoltPe</strong>, the company’s flagship UPI payments and personal finance application, and managing end-to-end releases across Google Play Store and Apple App Store.
             </p>
           </div>
 
-          <div class="cyber-glass rounded-3xl p-6 relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#7B61FF] absolute -left-[31px] top-7"></span>
+          <div class="cyber-glass rounded-3xl p-5 sm:p-6 relative">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#7B61FF] absolute -left-[27px] sm:-left-[31px] top-7"></span>
             <div class="flex flex-wrap justify-between gap-2 text-xs font-mono text-[#7B61FF]">
               <span>PREVIOUS ROLE</span>
               <span>1 YEAR 9 MONTHS</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mt-1">Developer — Mirror Infotech Pvt. Ltd.</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">Developer — Mirror Infotech Pvt. Ltd.</h3>
             <p class="text-sm text-slate-300 mt-2 leading-relaxed">
               Engineered <strong>Mirror Hub</strong> (50K+ downloads on Google Play) for recharges, bills &amp; digital wallet cashback, and <strong>Mirror Business</strong> (5K+ downloads) for merchant payment alerts and settlements across Android and iOS.
             </p>
@@ -599,7 +627,7 @@
       </div>
 
       <!-- Technical Stack & Dart Profile -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-6 space-y-6 min-w-0">
         <div>
           <span class="font-mono text-xs font-bold text-[#00F0FF] tracking-wider">CORE CAPABILITIES</span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Tech Stack &amp; Store Delivery</h2>
@@ -651,7 +679,7 @@
   <!-- =====================================================================
        SECTION 05: DIRECT CONTACT & INSTANT DISPATCH
        ===================================================================== -->
-  <section id="contact" class="relative z-10 py-20 border-t border-white/10">
+  <section id="contact" class="relative z-10 py-14 sm:py-20 border-t border-white/10 scroll-mt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
       <div class="space-y-3">
         <span class="font-mono text-xs font-bold text-[#00F0FF] tracking-wider">05 // LET'S BUILD TOGETHER</span>
@@ -661,7 +689,7 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3">
+      <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3">
         <a href="mailto:sachinshelke930791@gmail.com" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-sm shadow-xl shadow-[#00F0FF]/20 hover:brightness-110 transition">
           Email Me Directly
         </a>
@@ -676,15 +704,15 @@
         </button>
       </div>
 
-      <form id="contact-dispatch-form" onsubmit="handleContactSubmit(event)" class="cyber-glass rounded-3xl p-6 sm:p-8 text-left max-w-2xl mx-auto space-y-4">
+      <form id="contact-dispatch-form" onsubmit="handleContactSubmit(event)" class="cyber-glass rounded-3xl p-5 sm:p-8 text-left max-w-2xl mx-auto space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
           <label class="block space-y-1.5 text-xs font-mono text-slate-300">
             <span>YOUR NAME</span>
-            <input id="contact-name" type="text" required placeholder="Recruiter / Founder Name" class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-sm text-white outline-none focus:border-[#00F0FF]" />
+            <input id="contact-name" type="text" required placeholder="Recruiter / Founder Name" class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-base sm:text-sm text-white outline-none focus:border-[#00F0FF]" />
           </label>
           <label class="block space-y-1.5 text-xs font-mono text-slate-300">
             <span>DISPATCH CHANNEL</span>
-            <select id="contact-channel" class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-sm text-white outline-none focus:border-[#00F0FF]">
+            <select id="contact-channel" class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-base sm:text-sm text-white outline-none focus:border-[#00F0FF]">
               <option value="whatsapp">Instant WhatsApp Message</option>
               <option value="email">Direct Email Client</option>
             </select>
@@ -692,7 +720,7 @@
         </div>
         <label class="block space-y-1.5 text-xs font-mono text-slate-300">
           <span>PROJECT OR ROLE BRIEF</span>
-          <textarea id="contact-message" rows="3" required placeholder="Tell me about your Flutter app or team opportunity..." class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-sm text-white outline-none focus:border-[#00F0FF]"></textarea>
+          <textarea id="contact-message" rows="3" required placeholder="Tell me about your Flutter app or team opportunity..." class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-base sm:text-sm text-white outline-none focus:border-[#00F0FF]"></textarea>
         </label>
         <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#7B61FF] text-[#030712] font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
           Transmit Message →
@@ -710,8 +738,8 @@
   </footer>
 
   <!-- Printable HR Resume Modal -->
-  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-[#030712]/90 backdrop-blur-xl p-4 sm:p-8 overflow-y-auto flex items-start justify-center">
-    <div class="max-w-3xl w-full bg-[#070D1F] border border-[#00F0FF]/40 rounded-3xl p-6 sm:p-10 text-slate-200 shadow-2xl space-y-6 my-auto">
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-[#030712]/90 backdrop-blur-xl p-3 sm:p-8 overflow-y-auto flex items-start justify-center">
+    <div class="max-w-3xl w-full bg-[#070D1F] border border-[#00F0FF]/40 rounded-3xl p-5 sm:p-10 text-slate-200 shadow-2xl space-y-6 my-4 sm:my-auto">
       <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/10">
         <div>
           <span class="text-xs font-mono text-[#00F0FF] font-bold">CURRICULUM VITAE · FLUTTER &amp; FINTECH ENGINEER</span>
@@ -738,11 +766,11 @@
           <h3 class="font-mono text-xs font-bold text-[#00F0FF] uppercase mb-2">Experience</h3>
           <div class="space-y-3">
             <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div class="flex justify-between font-bold text-white"><span>Flutter Developer — AUISY Technologies Pvt. Ltd.</span><span class="text-xs font-mono text-[#00F0FF]">1 Year (Current)</span></div>
+              <div class="flex flex-wrap justify-between gap-1 font-bold text-white"><span>Flutter Developer — AUISY Technologies Pvt. Ltd.</span><span class="text-xs font-mono text-[#00F0FF]">1 Year (Current)</span></div>
               <p class="text-xs text-slate-300 mt-1">Core engineer on <strong>BoltPe</strong> (Google Play &amp; App Store): UPI payments, flight/bus/hotel booking, mutual funds, digital gold, insurance, and EMI/TDS calculators.</p>
             </div>
             <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div class="flex justify-between font-bold text-white"><span>Developer — Mirror Infotech Pvt. Ltd.</span><span class="text-xs font-mono text-[#7B61FF]">1 Year 9 Months</span></div>
+              <div class="flex flex-wrap justify-between gap-1 font-bold text-white"><span>Developer — Mirror Infotech Pvt. Ltd.</span><span class="text-xs font-mono text-[#7B61FF]">1 Year 9 Months</span></div>
               <p class="text-xs text-slate-300 mt-1">Built &amp; shipped <strong>Mirror Hub</strong> (50K+ downloads on Google Play) and <strong>Mirror Business</strong> (5K+ downloads on Google Play) across Android and iOS.</p>
             </div>
           </div>
@@ -817,7 +845,7 @@
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'global-toast';
-        toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-[#070D1F] border border-[#00F0FF]/50 text-xs font-mono text-white shadow-2xl transition-opacity duration-300';
+        toast.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm text-center sm:text-left z-50 px-4 py-2.5 rounded-full bg-[#070D1F] border border-[#00F0FF]/50 text-xs font-mono text-white shadow-2xl transition-opacity duration-300';
         document.body.appendChild(toast);
       }
       toast.textContent = message;
@@ -840,8 +868,33 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. HR QUICK-VIEW & PRINTABLE RESUME CONTROLLERS
+    // 2. HR QUICK-VIEW, MOBILE NAV & PRINTABLE RESUME CONTROLLERS
     // -----------------------------------------------------------------------
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('btn-mobile-nav');
+      const openIcon = document.getElementById('mobile-nav-icon-open');
+      const closeIcon = document.getElementById('mobile-nav-icon-close');
+      if (!drawer) return;
+      const willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+      if (openIcon) openIcon.classList.toggle('hidden', willOpen);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !willOpen);
+      playHapticTone('click');
+    }
+
+    function closeMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('btn-mobile-nav');
+      const openIcon = document.getElementById('mobile-nav-icon-open');
+      const closeIcon = document.getElementById('mobile-nav-icon-close');
+      if (drawer) drawer.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (openIcon) openIcon.classList.remove('hidden');
+      if (closeIcon) closeIcon.classList.add('hidden');
+    }
+
     function toggleHrBriefing() {
       const drawer = document.getElementById('hr-briefing-drawer');
       if (drawer) drawer.classList.toggle('hidden');
@@ -1049,7 +1102,7 @@
             ${mobileOS.boltpeTab === 'upi' ? `
               <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
                 <div class="text-[10px] font-mono text-slate-400">INSTANT NPCI UPI TRANSFER</div>
-                <input id="sim-upi-amt" type="number" value="499" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-xs font-mono text-white" />
+                <input id="sim-upi-amt" type="number" value="499" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-base sm:text-xs font-mono text-white" />
                 <button onclick="executeSimulatorUpiPay()" class="w-full py-2.5 rounded-xl bg-[#00F0FF] text-[#030712] font-bold text-xs cursor-pointer">
                   Authorize &amp; Pay Now
                 </button>
@@ -1173,7 +1226,7 @@
       const phone = document.getElementById('hero-titanium-phone');
       if (!phone) return;
       phone.addEventListener('pointermove', (e) => {
-        if (mobileOS.tiltLocked) return;
+        if (mobileOS.tiltLocked || e.pointerType === 'touch') return;
         const rect = phone.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
@@ -1297,12 +1350,19 @@
       renderProjectCards();
     }
 
+    function launchAppInPhoneFromCard(appId) {
+      launchOsApp(appId);
+      const targetId = window.innerWidth < 1024 ? 'hero-phone-stage' : 'top';
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
     function renderProjectCards() {
       const container = document.getElementById('projects-grid-container');
       if (!container) return;
       container.innerHTML = FINTECH_APPS.map((app, i) => `
-        <article onclick="selectAppStage(${i})" class="cyber-glass rounded-3xl p-6 sm:p-7 space-y-4 transition cursor-pointer ${i === selectedAppIdx ? 'border-[#00F0FF] shadow-lg shadow-[#00F0FF]/10' : 'hover:border-white/30'}">
-          <div class="flex items-center justify-between text-xs font-mono">
+        <article onclick="selectAppStage(${i})" class="cyber-glass rounded-3xl p-5 sm:p-7 space-y-4 transition cursor-pointer ${i === selectedAppIdx ? 'border-[#00F0FF] shadow-lg shadow-[#00F0FF]/10' : 'hover:border-white/30'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span class="text-[#00F0FF] font-bold">${app.num} // ${app.company}</span>
             <span class="px-2.5 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] font-bold">${app.badge}</span>
           </div>
@@ -1311,12 +1371,12 @@
           <div class="flex flex-wrap gap-2">
             ${app.tags.map((t) => `<span class="px-3 py-1 rounded-full bg-white/[0.06] text-[11px] font-mono text-slate-300">${t}</span>`).join('')}
           </div>
-          <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono">
+          <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono">
             <a href="${app.playUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-4 py-2 rounded-full bg-[#00F0FF] text-[#030712] font-bold hover:brightness-110 transition">
               Google Play ↗
             </a>
             ${app.iosUrl ? `<a href="${app.iosUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold transition">App Store ↗</a>` : ''}
-            <button onclick="event.stopPropagation(); launchOsApp('${app.id}'); document.getElementById('top').scrollIntoView({behavior:'smooth'});" class="px-3.5 py-2 rounded-full border border-[#7B61FF]/50 text-[#00F0FF] hover:bg-[#7B61FF]/20 transition cursor-pointer">
+            <button onclick="event.stopPropagation(); launchAppInPhoneFromCard('${app.id}');" class="px-3.5 py-2 rounded-full border border-[#7B61FF]/50 text-[#00F0FF] hover:bg-[#7B61FF]/20 transition cursor-pointer">
               Test in 3D Phone ↑
             </button>
           </div>
@@ -1369,8 +1429,8 @@
         const btn = document.getElementById('gw-tab-' + id);
         if (!btn) return;
         btn.className = id === gw
-          ? 'px-5 py-2.5 rounded-full font-mono text-xs font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] cursor-pointer'
-          : 'px-5 py-2.5 rounded-full font-mono text-xs font-bold cyber-glass text-slate-300 cursor-pointer';
+          ? 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] cursor-pointer'
+          : 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold cyber-glass text-slate-300 cursor-pointer';
       });
       renderGatewayUI();
       runGatewayAnimation();
@@ -1457,8 +1517,9 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       const scene = new THREE.Scene();
+      const isMobile = window.innerWidth < 768;
       const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(1.8, 0.4, 6.2);
+      camera.position.set(isMobile ? 0 : 1.8, 0.4, isMobile ? 7.4 : 6.2);
 
       // Build 16 vertices and 32 edges of a 4D Hypercube (Tesseract)
       const vertices4D = [];
@@ -1484,7 +1545,7 @@
       lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
       const lineMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.55 });
       const tesseractLines = new THREE.LineSegments(lineGeo, lineMat);
-      tesseractLines.position.x = 1.4;
+      tesseractLines.position.x = isMobile ? 0 : 1.4;
       scene.add(tesseractLines);
 
       // Ambient 4D Starfield Particles
@@ -1505,7 +1566,11 @@
       });
 
       window.addEventListener('resize', () => {
+        const mobileView = window.innerWidth < 768;
         camera.aspect = window.innerWidth / window.innerHeight;
+        camera.position.x = mobileView ? 0 : 1.8;
+        camera.position.z = mobileView ? 7.4 : 6.2;
+        tesseractLines.position.x = mobileView ? 0 : 1.4;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
@@ -1625,7 +1690,7 @@
       const q = labState.search.toLowerCase();
       const filtered = LAB_WIDGETS.filter((w) => w.name.toLowerCase().includes(q) || w.id.includes(q));
       container.innerHTML = filtered.map((w) => `
-        <button onclick="selectLabWidget('${w.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-mono transition cursor-pointer ${w.id === labState.widget ? 'font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712]' : 'font-medium text-slate-300 hover:text-white hover:bg-white/5'}">
+        <button onclick="selectLabWidget('${w.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-mono transition cursor-pointer ${w.id === labState.widget ? 'font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712]' : 'font-medium text-slate-300 hover:text-white hover:bg-white/5'}">
           ${w.name}
         </button>
       `).join('');
@@ -1662,7 +1727,7 @@
         </label>
         <label class="block space-y-1.5 text-xs font-mono text-slate-300">
           <span>PRIMARY LABEL</span>
-          <input type="text" value="${labState.label}" maxlength="26" oninput="labState.label=this.value; renderLabPreview();" class="w-full px-3.5 py-2 rounded-xl bg-[#030712]/80 border border-white/15 text-xs text-white outline-none focus:border-[#00F0FF]" />
+          <input type="text" value="${labState.label}" maxlength="26" oninput="labState.label=this.value; renderLabPreview();" class="w-full px-3.5 py-2 rounded-xl bg-[#030712]/80 border border-white/15 text-base sm:text-xs text-white outline-none focus:border-[#00F0FF]" />
         </label>
         <div class="flex items-center justify-between gap-2 pt-1">
           <div class="flex gap-2">
