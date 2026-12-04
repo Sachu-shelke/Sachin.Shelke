@@ -31,6 +31,9 @@
       color: #F8FAFC;
       overflow-x: hidden;
       scroll-padding-top: 5rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button, a, input[type="range"] {
@@ -44,6 +47,22 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(0, 240, 255, 0.14);
       box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 767px) {
+      .cyber-glass {
+        background: rgba(7, 13, 31, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-color: rgba(0, 240, 255, 0.2);
+      }
+
+      .titanium-chassis {
+        box-shadow:
+          0 26px 56px -18px rgba(0, 0, 0, 0.92),
+          0 0 28px -8px rgba(0, 240, 255, 0.24),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+      }
     }
 
     /* 3D Titanium Smartphone Chassis */
@@ -192,7 +211,7 @@
   <canvas id="universe-4d-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- 4D Portfolio Opening Boot Curtain -->
-  <div id="boot-splash-curtain" class="fixed inset-0 z-50 bg-[#030712] flex flex-col items-center justify-center p-6 select-none overflow-hidden">
+  <div id="boot-splash-curtain" class="fixed inset-0 h-[100dvh] z-50 bg-[#030712] flex flex-col items-center justify-center p-6 select-none overflow-hidden">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,240,255,0.14)_0%,rgba(123,97,255,0.08)_35%,transparent_70%)] pointer-events-none"></div>
 
     <div class="relative z-10 max-w-md w-full flex flex-col items-center text-center space-y-6">
@@ -235,7 +254,7 @@
   </div>
 
   <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-[#030712]/80 backdrop-blur-xl border-b border-white/10">
+  <header style="padding-top: env(safe-area-inset-top);" class="sticky top-0 z-40 bg-[#030712]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#top" onclick="pulse4DHypercube(); playHapticTone('reload');" class="flex items-center gap-2.5 sm:gap-3 font-display font-extrabold tracking-tight text-white group min-w-0" title="Trigger 4D Dimensional Pulse">
         <span class="badge-4d-action w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#00F0FF] via-[#38BDF8] to-[#7B61FF] text-[#030712] flex items-center justify-center shadow-lg shadow-[#00F0FF]/35 shrink-0" aria-hidden="true">
@@ -333,47 +352,47 @@
        HERO SECTION: 4D TESSERACT SIMULATOR & 3D TITANIUM FLUTTER MOBILE OS
        ===================================================================== -->
   <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16 sm:pt-10 sm:pb-20 lg:py-16">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <!-- Left Column: Developer Identity, 4D Physics Controls & Metrics -->
-      <div class="lg:col-span-7 space-y-6 sm:space-y-7 min-w-0">
+      <div class="lg:col-span-7 space-y-6 sm:space-y-7 min-w-0 flex flex-col items-center lg:items-start text-center lg:text-left">
         <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full cyber-glass text-[10px] sm:text-xs font-mono text-[#00F0FF] max-w-full">
           <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping shrink-0"></span>
           <span class="truncate">CURRENTLY AT AUISY TECHNOLOGIES PVT. LTD.</span>
         </div>
 
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] sm:leading-[1.05] text-white">
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight leading-[1.1] sm:leading-[1.05] text-white">
           I build <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#7B61FF]">Flutter</span> apps that feel native everywhere.
         </h1>
 
-        <p class="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
+        <p class="text-slate-200 sm:text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
           Hi, I’m <strong class="text-white">Sachin Shelke</strong> — a Flutter Developer &amp; Fintech Mobile Architect with <strong class="text-[#00F0FF]">nearly 3 years of experience</strong> shipping high-trust UPI payment superapps, digital wallets, merchant POS tools, and investment platforms on Google Play &amp; the App Store.
         </p>
 
         <!-- Key Career Metrics -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl">
-          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-xl mx-auto lg:mx-0">
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4 text-center lg:text-left">
             <div class="font-display text-xl sm:text-3xl font-extrabold text-[#00F0FF]">~3 Yrs</div>
             <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">PRODUCTION EXP</div>
           </div>
-          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4 text-center lg:text-left">
             <div class="font-display text-xl sm:text-3xl font-extrabold text-white">55K+</div>
             <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">PLAY DOWNLOADS</div>
           </div>
-          <div class="cyber-glass rounded-2xl p-3 sm:p-4">
+          <div class="cyber-glass rounded-2xl p-3 sm:p-4 text-center lg:text-left">
             <div class="font-display text-xl sm:text-3xl font-extrabold text-[#7B61FF]">4 Apps</div>
             <div class="text-[9px] sm:text-[11px] font-mono text-slate-400 mt-0.5 leading-tight">ANDROID &amp; iOS</div>
           </div>
         </div>
 
         <!-- 4D Tesseract Real-Time Engine Controls -->
-        <div class="cyber-glass rounded-3xl p-4 sm:p-5 max-w-xl space-y-3">
-          <div class="flex items-center justify-between text-[11px] font-mono">
+        <div class="cyber-glass rounded-3xl p-4 sm:p-5 w-full max-w-xl mx-auto lg:mx-0 space-y-3 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono">
             <span class="text-[#00F0FF] font-bold flex items-center gap-1.5">
               <i data-lucide="box" class="w-3.5 h-3.5"></i> 4D TESSERACT REAL-TIME ENGINE
             </span>
             <span id="engine-4d-mode-label" class="text-slate-400">MODE: 4D TESSERACT</span>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2">
             <button onclick="set4DPhysicsMode('tesseract')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#00F0FF]/20 border border-white/10 hover:border-[#00F0FF] text-[11px] font-mono text-white transition cursor-pointer">
               4D Tesseract
             </button>
@@ -393,11 +412,11 @@
         </div>
 
         <!-- Primary CTAs -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 w-full max-w-xl lg:max-w-none mx-auto lg:mx-0">
           <a href="#projects" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] font-bold text-sm shadow-xl shadow-[#00F0FF]/25 hover:brightness-110 transition">
             Explore Live Apps
           </a>
-          <button onclick="triggerHotReload()" class="flex-1 sm:flex-initial justify-center px-4 sm:px-5 py-3.5 rounded-full cyber-glass hover:border-[#00F0FF] text-white font-mono text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+          <button onclick="triggerHotReload()" class="w-full sm:w-auto justify-center px-4 sm:px-5 py-3.5 rounded-full cyber-glass hover:border-[#00F0FF] text-white font-mono text-xs font-bold flex items-center gap-2 transition cursor-pointer">
             <span class="text-[#00F0FF]">⚡</span> Hot Reload
           </button>
           <button onclick="toggleTiltLock()" id="btn-tilt-lock" class="hidden md:inline-flex px-4 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-slate-300 cursor-pointer">
@@ -407,8 +426,8 @@
       </div>
 
       <!-- Right Column: 3D Titanium Interactive Mobile OS Simulator -->
-      <div id="hero-phone-stage" class="lg:col-span-5 flex flex-col items-center scroll-mt-20 min-w-0">
-        <div class="phone-perspective max-w-full">
+      <div id="hero-phone-stage" class="lg:col-span-5 w-full flex flex-col items-center justify-center scroll-mt-20 min-w-0">
+        <div class="phone-perspective w-full flex justify-center">
           <div id="hero-titanium-phone" class="titanium-chassis w-[292px] sm:w-[328px] max-w-[calc(100vw-2.25rem)] h-[590px] sm:h-[640px] select-none">
             <div class="phone-glare"></div>
             <!-- Physical Hardware Side Buttons -->
@@ -489,18 +508,18 @@
        SECTION 01: PUBLISHED FINTECH APPLICATIONS SHOWCASE
        ===================================================================== -->
   <section id="projects" class="relative z-10 py-14 sm:py-20 border-t border-white/10 bg-[#050A18]/80 scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <div class="flex flex-col md:flex-row items-center md:items-end justify-between gap-4 text-center md:text-left">
         <div>
           <span class="font-mono text-xs font-bold text-[#00F0FF] tracking-wider">01 // PRODUCTION APPS ON GOOGLE PLAY &amp; APP STORE</span>
           <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-2">Apps I’ve Engineered &amp; Shipped</h2>
         </div>
-        <p class="text-slate-300 text-sm max-w-md">
+        <p class="text-slate-300 text-sm max-w-md mx-auto md:mx-0">
           Select any app card to inspect its architecture and launch it live inside the 3D simulator.
         </p>
       </div>
 
-      <div id="projects-grid-container" class="grid md:grid-cols-2 gap-6"></div>
+      <div id="projects-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </div>
   </section>
 
@@ -509,7 +528,7 @@
        ===================================================================== -->
   <section id="payments" class="relative z-10 py-14 sm:py-20 border-t border-white/10 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-      <div class="max-w-2xl">
+      <div class="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
         <span class="font-mono text-xs font-bold text-[#7B61FF] tracking-wider">02 // FINTECH SECURITY &amp; GATEWAY FLOWS</span>
         <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-2">Payment Gateways Integrated</h2>
         <p class="text-slate-300 mt-3 text-sm sm:text-base">
@@ -517,7 +536,7 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2 sm:gap-2.5">
+      <div class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-2.5">
         <button onclick="selectGateway('razorpay')" id="gw-tab-razorpay" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#00F0FF] to-[#027DFD] text-[#030712] cursor-pointer">
           Razorpay (HMAC-SHA256)
         </button>
@@ -529,7 +548,7 @@
         </button>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
         <div id="gateway-steps-container" class="lg:col-span-7 space-y-3 min-w-0"></div>
         <div class="lg:col-span-5 cyber-glass rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
           <div class="flex items-center justify-between gap-2 text-xs font-mono">
@@ -551,15 +570,15 @@
   <section id="playground" class="relative z-10 py-14 sm:py-20 border-t border-white/10 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
       <div class="space-y-4">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="max-w-2xl">
+        <div class="flex flex-col md:flex-row items-center md:items-end justify-between gap-4 text-center md:text-left">
+          <div class="max-w-2xl mx-auto md:mx-0">
             <span class="font-mono text-xs font-bold text-[#00F0FF] tracking-wider">03 // LIVE DART &amp; FLUTTER COMPILER (30 WIDGETS)</span>
             <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-2">Interactive Flutter Widget Lab</h2>
             <p class="text-slate-300 mt-3 text-sm sm:text-base">
               Explore 30 interactive Material 3, Cupertino &amp; Fintech Flutter widgets. Tweak properties in real time and copy clean Dart code.
             </p>
           </div>
-          <div class="w-full md:w-72">
+          <div class="w-full max-w-md md:max-w-none md:w-72 mx-auto md:mx-0">
             <input id="lab-search-input" type="text" placeholder="Search 30 widgets (e.g. Cupertino, PIN, Chart)..." oninput="filterLabTabs(this.value)" class="w-full px-4 py-2.5 rounded-full cyber-glass text-base sm:text-xs font-mono text-white placeholder-slate-400 outline-none focus:border-[#00F0FF]" />
           </div>
         </div>
@@ -567,7 +586,7 @@
         <div id="lab-tabs-container" class="flex flex-nowrap md:flex-wrap p-2 rounded-3xl cyber-glass gap-1.5 overflow-x-auto md:overflow-x-visible md:max-h-44 md:overflow-y-auto no-scrollbar"></div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         <!-- Controls -->
         <div id="lab-controls-panel" class="lg:col-span-4 cyber-glass rounded-3xl p-5 sm:p-6 space-y-5 min-w-0"></div>
 
@@ -592,9 +611,9 @@
        SECTION 04: CAREER TIMELINE & SKILLS MATRIX
        ===================================================================== -->
   <section id="experience" class="relative z-10 py-14 sm:py-20 border-t border-white/10 bg-[#050A18]/80 scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
       <div class="lg:col-span-6 space-y-8 min-w-0">
-        <div>
+        <div class="text-center lg:text-left">
           <span class="font-mono text-xs font-bold text-[#7B61FF] tracking-wider">04 // CAREER &amp; ENGINEERING TRACK</span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Experience</h2>
         </div>
@@ -628,12 +647,12 @@
 
       <!-- Technical Stack & Dart Profile -->
       <div class="lg:col-span-6 space-y-6 min-w-0">
-        <div>
+        <div class="text-center lg:text-left">
           <span class="font-mono text-xs font-bold text-[#00F0FF] tracking-wider">CORE CAPABILITIES</span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Tech Stack &amp; Store Delivery</h2>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="cyber-glass rounded-2xl p-5 space-y-2">
             <h4 class="font-mono text-xs font-bold text-[#00F0FF]">MOBILE &amp; ARCHITECTURE</h4>
             <p class="text-sm text-slate-300">Flutter, Dart, Android, iOS, BLoC, Riverpod, Clean Architecture, Impeller 60 FPS</p>
@@ -705,7 +724,7 @@
       </div>
 
       <form id="contact-dispatch-form" onsubmit="handleContactSubmit(event)" class="cyber-glass rounded-3xl p-5 sm:p-8 text-left max-w-2xl mx-auto space-y-4">
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label class="block space-y-1.5 text-xs font-mono text-slate-300">
             <span>YOUR NAME</span>
             <input id="contact-name" type="text" required placeholder="Recruiter / Founder Name" class="w-full px-4 py-3 rounded-xl bg-[#030712]/80 border border-white/15 text-base sm:text-sm text-white outline-none focus:border-[#00F0FF]" />
@@ -730,7 +749,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="relative z-10 bg-[#030712]/90 border-t border-white/10 py-8 text-xs sm:text-sm text-slate-400">
+  <footer style="padding-bottom: calc(2rem + env(safe-area-inset-bottom));" class="relative z-10 bg-[#030712]/90 border-t border-white/10 pt-8 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <span>© 2026 Sachin Shelke. Built with care and a lot of hot reloads.</span>
       <a href="#top" class="text-[#00F0FF] hover:underline font-mono font-semibold">Back to top ↑</a>
@@ -776,7 +795,7 @@
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
             <h3 class="font-mono text-xs font-bold text-[#00F0FF] uppercase mb-1.5">Technical Skills</h3>
             <p class="text-xs text-slate-300">Flutter, Dart, Android, iOS, React, BLoC, Riverpod, Clean Architecture, REST APIs, Firebase, MethodChannels, Impeller 60 FPS.</p>
@@ -846,6 +865,7 @@
         toast = document.createElement('div');
         toast.id = 'global-toast';
         toast.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm text-center sm:text-left z-50 px-4 py-2.5 rounded-full bg-[#070D1F] border border-[#00F0FF]/50 text-xs font-mono text-white shadow-2xl transition-opacity duration-300';
+        toast.style.bottom = 'calc(1rem + env(safe-area-inset-bottom))';
         document.body.appendChild(toast);
       }
       toast.textContent = message;
@@ -929,10 +949,14 @@
         'SKILLS: Flutter, Dart, Android, iOS, React, Razorpay, CCAvenue, Easebuzz, UPI Intent/QR, Play Store & App Store Releases.'
       ].join('\n');
       const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = 'Sachin_Shelke_Flutter_Resume.txt';
+      document.body.appendChild(a);
       a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       playHapticTone('chime');
       showToast('Downloaded Sachin_Shelke_Flutter_Resume.txt');
     }
@@ -1512,6 +1536,7 @@
       const canvas = document.getElementById('universe-4d-canvas');
       if (!canvas || !window.THREE) return;
 
+      try {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1543,24 +1568,25 @@
       const linePositions = new Float32Array(edges.length * 2 * 3);
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.55 });
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: isMobile ? 0.28 : 0.55 });
       const tesseractLines = new THREE.LineSegments(lineGeo, lineMat);
       tesseractLines.position.x = isMobile ? 0 : 1.4;
       scene.add(tesseractLines);
 
       // Ambient 4D Starfield Particles
-      const pCount = 900;
+      const pCount = isMobile ? 360 : 900;
       const pPos = new Float32Array(pCount * 3);
       for (let i = 0; i < pCount * 3; i++) {
         pPos[i] = (Math.random() - 0.5) * 18;
       }
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0x7b61ff, size: 0.045, transparent: true, opacity: 0.65 });
+      const pMat = new THREE.PointsMaterial({ color: 0x7b61ff, size: 0.045, transparent: true, opacity: isMobile ? 0.4 : 0.65 });
       const particles = new THREE.Points(pGeo, pMat);
       scene.add(particles);
 
       window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
         engine4D.mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
         engine4D.mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
@@ -1571,6 +1597,8 @@
         camera.position.x = mobileView ? 0 : 1.8;
         camera.position.z = mobileView ? 7.4 : 6.2;
         tesseractLines.position.x = mobileView ? 0 : 1.4;
+        lineMat.opacity = mobileView ? 0.28 : 0.55;
+        pMat.opacity = mobileView ? 0.4 : 0.65;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
@@ -1634,6 +1662,9 @@
       }
 
       animate();
+      } catch (webglErr) {
+        console.warn('WebGL 4D backdrop unavailable:', webglErr);
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -1908,7 +1939,10 @@
         ? 'mailto:sachinshelke930791@gmail.com?subject=' + encodeURIComponent('Flutter Opportunity from ' + name) + '&body=' + encodeURIComponent(text)
         : 'https://wa.me/917821956869?text=' + encodeURIComponent(text);
 
-      window.open(targetUrl, '_blank', 'noopener');
+      const popup = window.open(targetUrl, '_blank', 'noopener');
+      if (!popup) {
+        window.location.href = targetUrl;
+      }
       playHapticTone('chime');
       showToast('Opening ' + (channel === 'email' ? 'Email Client' : 'WhatsApp') + '...');
     }
@@ -2009,10 +2043,10 @@
         renderLabTabs();
         renderLabControls();
         renderLabPreview();
-        init4DUniverse();
         if (window.lucide) {
           lucide.createIcons();
         }
+        init4DUniverse();
       } catch (err) {
         console.error('Simulator boot error:', err);
       }
